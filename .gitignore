@@ -1,0 +1,23 @@
+# Airflow
+airflow.cfg
+airflow.db*
+logs/
+*.json.generated
+
+# SQLite
+*.db
+*.db-shm
+*.db-wal
+
+# MLflow
+mlflow.db
+mlruns/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Models
+*.pkl
