@@ -1,0 +1,10 @@
+version: "3.9"
+
+services:
+  phones-api:
+    build: ./phones-api
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./phones-api/phones.csv:/app/phones.csv
+    restart: unless-stopped

@@ -59,10 +59,14 @@ class PhonesHook(BaseHook):
 
         while total is None or offset < total:
             params = {"offset": offset, "limit": batch_size}
-            response = session.get(url, params=params)
-            response.raise_for_status()
-            data = response.json()
+            try:
+                response = session.get(url, params=params, timeout=10)
+                response.raise_for_status()
+            except Exception as e:
+                print(f"Error fetching phones at offset {offset}: {e}")
+                break
 
+            data = response.json()
             yield from data["result"]
 
             offset += batch_size

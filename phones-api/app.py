@@ -21,7 +21,7 @@ def _read_phones(file_path):
 
 
 app = Flask(__name__)
-app.config["phones"] = _read_phones("~/airflow/phones-api/phones.csv")
+app.config["phones"] = _read_phones("/app/phones.csv")
 
 auth = HTTPBasicAuth()
 # users = {

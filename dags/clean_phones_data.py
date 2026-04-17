@@ -1,3 +1,4 @@
+import requests
 import json
 import logging
 import pendulum
@@ -22,7 +23,13 @@ def _fetch_phones(conn_id: str, templates_dict: dict, batch_size: int = 1000, **
 
     logger.info("Fetching all phones from the API...")
     hook = PhonesHook(conn_id=conn_id)
-    phones = list(hook.get_phones(batch_size=batch_size))
+
+    try:
+        phones = list(hook.get_phones(batch_size=batch_size))
+    except requests.exceptions.RequestException as e:
+        logger.error(f"Failed to fetch phones: {e}")
+        raise
+
     logger.info(f"Fetched {len(phones)} phone records")
 
     # Убедимся, что директория существует
